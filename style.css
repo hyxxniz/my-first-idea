@@ -1,0 +1,247 @@
+/* ==========================================================================
+   Design System & Base Styles
+   ========================================================================== */
+:root {
+    --bg-dark: #050b14;
+    --card-bg: rgba(14, 28, 54, 0.45);
+    --card-border: rgba(56, 189, 248, 0.15);
+    --card-border-hover: rgba(56, 189, 248, 0.45);
+    
+    --text-primary: #f0f9ff;
+    --text-secondary: #7dd3fc;
+    
+    --gradient-1: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #38bdf8 100%);
+    --gradient-text: linear-gradient(135deg, #ffffff 0%, #7dd3fc 25%, #38bdf8 55%, #1d4ed8 85%, #60a5fa 100%);
+    
+    --glow-color1: rgba(37, 99, 235, 0.45);
+    --glow-color2: rgba(56, 189, 248, 0.4);
+    --glow-color3: rgba(2, 132, 199, 0.35);
+    
+    --font-family: 'Noto Sans KR', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Background Canvas & Animations
+   ========================================================================== */
+.bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.6;
+    animation: float 18s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+    top: 15%;
+    left: 20%;
+    width: 450px;
+    height: 450px;
+    background: var(--glow-color1);
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    bottom: 15%;
+    right: 20%;
+    width: 500px;
+    height: 500px;
+    background: var(--glow-color2);
+    animation-delay: -6s;
+}
+
+.blob-3 {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
+    background: var(--glow-color3);
+    animation-delay: -12s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    50% {
+        transform: translate(60px, -40px) scale(1.1);
+    }
+    100% {
+        transform: translate(-40px, 50px) scale(0.95);
+    }
+}
+
+.grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 80%);
+}
+
+/* ==========================================================================
+   Cursor Glow Follower
+   ========================================================================== */
+.cursor-glow {
+    position: fixed;
+    width: 650px;
+    height: 650px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, rgba(56, 189, 248, 0.08) 40%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s ease;
+}
+
+/* ==========================================================================
+   Center Layout & Glassmorphism Card
+   ========================================================================== */
+.center-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    padding: 24px;
+}
+
+.card-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 64px 72px;
+    background: var(--card-bg);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid var(--card-border);
+    border-radius: 36px;
+    box-shadow: 
+        0 30px 60px -12px rgba(2, 132, 199, 0.25),
+        0 18px 36px -18px rgba(56, 189, 248, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    max-width: 820px;
+    width: 100%;
+    cursor: default;
+    will-change: transform;
+}
+
+.card-wrapper:hover {
+    border-color: var(--card-border-hover);
+    box-shadow: 
+        0 40px 90px -15px rgba(37, 99, 235, 0.35),
+        0 20px 50px -20px rgba(56, 189, 248, 0.4),
+        inset 0 1px 2px rgba(255, 255, 255, 0.25);
+}
+
+/* Badge */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border-radius: 9999px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.sparkle {
+    font-size: 1rem;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Main Title */
+.main-title {
+    font-size: clamp(3.5rem, 8.5vw, 6rem);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    word-break: keep-all;
+}
+
+.gradient-text {
+    background: var(--gradient-text);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: textShimmer 8s linear infinite;
+    filter: drop-shadow(0 0 35px rgba(56, 189, 248, 0.4));
+}
+
+@keyframes textShimmer {
+    0% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+    100% { background-position: 0% center; }
+}
+
+/* Subtitle */
+.subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--text-secondary);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width: 640px) {
+    .card-wrapper {
+        padding: 40px 28px;
+        border-radius: 24px;
+    }
+    
+    .badge {
+        font-size: 0.75rem;
+        padding: 6px 14px;
+        margin-bottom: 20px;
+    }
+}
